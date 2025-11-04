@@ -1,0 +1,19 @@
+# configs/default.yaml
+paths:
+  raw_json: "data/raw/facebook.json"
+  raw_csv:  "data/raw/facebook_target.csv"
+  out_dir:  "data/processed"
+
+schema:
+  csv_id_col: "id"            # PAKAI kolom 'id' dari CSV
+  csv_group_col: "page_type"
+
+
+build:
+  drop_singleton_edges: true      # buang |e| < 2
+  cap_edge_percentile: 99.0       # cap hyperedge > p99 ukuran
+  keep_groups: ["rawjson", "attribute"]  # minimal dua grup
+
+log:
+  print_top_edges: 5              # tampilkan contoh 5 hyperedge
+  save_stats: true
